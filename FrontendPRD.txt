@@ -1,0 +1,792 @@
+# MEDICONNECT AI
+## Frontend Product Requirements Document (PRD)
+
+**Version:** 1.0  
+**Product:** AI-Powered Healthcare Management Platform  
+**Frontend:** React.js, JavaScript, Tailwind CSS  
+**Backend:** Java 21, Spring Boot 3  
+**Database:** PostgreSQL  
+**AI Integration:** Spring AI + Gemini/OpenAI  
+**Status:** Frontend Development
+
+---
+
+# 1. Product Overview
+
+MediConnect AI is an AI-powered healthcare management platform designed to simplify healthcare access and improve coordination between patients, doctors, and administrators.
+
+The platform provides:
+- Online doctor discovery.
+- Appointment scheduling and management.
+- Patient medical record management.
+- Doctor dashboards.
+- AI-powered healthcare information assistance.
+- AI-assisted medical report summarization.
+- Intelligent appointment assistance.
+- Administrative management.
+
+The frontend must provide an intuitive, trustworthy, accessible, responsive, and modern healthcare experience.
+
+# 2. Product Objectives
+
+1. Build a unified healthcare platform for patients, doctors, and administrators.
+2. Make doctor discovery and appointment booking simple.
+3. Provide patients with a centralized medical dashboard.
+4. Enable doctors to manage appointments and authorized patient information.
+5. Integrate AI features through clean, reusable interfaces.
+6. Ensure secure role-based navigation.
+7. Build a scalable frontend architecture ready for Spring Boot API integration.
+
+# 3. Target Users
+
+## 3.1 Patient
+A user who wants to:
+- Create an account and log in.
+- Find doctors based on specialization.
+- View doctor profiles and availability.
+- Book, reschedule, and cancel appointments.
+- View appointment history.
+- Upload medical reports.
+- View prescriptions.
+- Interact with the AI healthcare assistant.
+- Generate AI-assisted medical report summaries.
+
+## 3.2 Doctor
+A medical professional who wants to:
+- Manage their profile.
+- View appointments.
+- Manage availability.
+- Access authorized patient information.
+- Add consultation notes.
+- Create prescriptions.
+- Use AI-assisted documentation.
+
+## 3.3 Administrator
+An administrator who wants to:
+- Manage patients and doctors.
+- Verify doctor accounts.
+- Manage specializations.
+- Monitor appointments.
+- View platform analytics.
+
+# 4. Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | React 19 |
+| Language | JavaScript |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| API communication | Axios |
+| Server state | TanStack Query |
+| Forms | React Hook Form |
+| Validation | Zod |
+| Icons | Lucide React |
+| Charts | Recharts |
+| Notifications | React Hot Toast or Sonner |
+| Date handling | date-fns |
+| Testing | Vitest + React Testing Library |
+| E2E testing | Playwright |
+| Version control | Git + GitHub |
+
+# 5. Design Requirements
+
+## 5.1 Design direction
+
+The application should look like a premium modern healthcare SaaS product.
+
+Design characteristics:
+- Clean and minimal interface.
+- Professional healthcare branding.
+- Rounded cards and subtle shadows.
+- Consistent spacing and typography.
+- Smooth transitions and micro-interactions.
+- Clear navigation.
+- Accessible color contrast.
+- Responsive layouts.
+
+## 5.2 Color palette
+
+| Color | Hex | Usage |
+|---|---|---|
+| Primary | #176B87 | Main brand |
+| Secondary | #64CCC5 | Secondary actions |
+| Background | #F5F9FC | Application background |
+| Surface | #FFFFFF | Cards |
+| Text | #183B4E | Primary text |
+| Muted | #718096 | Secondary text |
+| Success | #16A34A | Success |
+| Warning | #F59E0B | Pending |
+| Danger | #DC2626 | Errors |
+
+## 5.3 Typography
+
+Use Inter or Plus Jakarta Sans.
+
+Hierarchy:
+- H1: 36–48px
+- H2: 28–32px
+- H3: 20–24px
+- Body: 14–16px
+- Labels: 12–14px
+
+## 5.4 Responsive requirements
+
+Support:
+- Desktop: 1440px and above.
+- Laptop: 1024px–1439px.
+- Tablet: 768px–1023px.
+- Mobile: 320px–767px.
+
+The mobile experience must include a responsive navigation menu, optimized forms, readable cards, and usable appointment booking controls.
+
+# 6. Application Structure
+
+The platform will contain three separate role-based application experiences.
+
+## 6.1 Public pages
+
+- Landing page.
+- About us.
+- How it works.
+- Features.
+- Contact.
+- Login.
+- Registration.
+- Forgot password.
+- Reset password.
+
+## 6.2 Patient application
+
+- Patient dashboard.
+- Find doctors.
+- Doctor details.
+- Appointment booking.
+- My appointments.
+- Appointment details.
+- Medical records.
+- Prescriptions.
+- AI healthcare assistant.
+- Medical report summarizer.
+- Patient profile.
+- Settings.
+
+## 6.3 Doctor application
+
+- Doctor dashboard.
+- Doctor profile.
+- Appointment management.
+- Availability management.
+- Patient records.
+- Consultation notes.
+- Prescription management.
+- AI documentation assistant.
+- Settings.
+
+## 6.4 Admin application
+
+- Admin dashboard.
+- User management.
+- Doctor verification.
+- Specialization management.
+- Appointment management.
+- Analytics.
+- Settings.
+
+# 7. Detailed Page Requirements
+
+## 7.1 Landing Page
+
+**Objective:** Introduce MediConnect AI and encourage users to register.
+
+Sections:
+
+1. Navigation bar:
+   - Logo.
+   - Home.
+   - Features.
+   - About.
+   - Find Doctors.
+   - Login.
+   - Get Started.
+
+2. Hero section:
+   - Headline: "Your Health. Connected. Smarter."
+   - Supporting description.
+   - Primary CTA: Find a Doctor.
+   - Secondary CTA: Explore AI Assistant.
+   - Healthcare-themed visual.
+
+3. Platform features:
+   - Smart Doctor Discovery.
+   - Easy Appointment Booking.
+   - AI Healthcare Assistant.
+   - Medical Report Summaries.
+
+4. How it works:
+   - Create an account.
+   - Find your doctor.
+   - Book an appointment.
+   - Manage your healthcare.
+
+5. Specializations section.
+
+6. Why MediConnect AI.
+
+7. AI assistant promotional section.
+
+8. Testimonials using clearly identified demo content.
+
+9. FAQ.
+
+10. Footer.
+
+## 7.2 Authentication
+
+Login page:
+- Email.
+- Password.
+- Show/hide password.
+- Remember me.
+- Forgot password.
+- Login.
+- Register link.
+
+Registration page:
+- Full name.
+- Email.
+- Phone.
+- Password.
+- Confirm password.
+- Role selection where registration policy allows it.
+- Terms and privacy consent.
+
+Validation:
+- Valid email.
+- Required fields.
+- Password strength.
+- Matching passwords.
+- Clear error messages.
+
+Important: Doctor accounts must go through verification before doctor-specific capabilities are enabled. The frontend must not treat selecting the doctor role as proof of medical credentials.
+
+## 7.3 Patient Dashboard
+
+Dashboard components:
+- Welcome message.
+- Profile completion.
+- Upcoming appointment.
+- Total appointments.
+- Available doctors.
+- Recent medical records.
+- Recent prescriptions.
+- Quick actions.
+- AI assistant shortcut.
+
+Quick actions:
+- Find a doctor.
+- Book appointment.
+- Upload report.
+- Ask AI assistant.
+
+## 7.4 Find Doctors
+
+Search and discovery page.
+
+Features:
+- Search by doctor name.
+- Filter by specialization.
+- Filter by availability.
+- Filter by consultation fee.
+- Sort by rating or fee.
+- Doctor cards.
+
+Doctor card information:
+- Profile photo.
+- Doctor name.
+- Specialization.
+- Experience.
+- Rating.
+- Consultation fee.
+- Availability.
+- View profile.
+- Book appointment.
+
+Include:
+- Loading state.
+- Empty results state.
+- Error state.
+- Pagination or load more.
+
+## 7.5 Doctor Details
+
+Display:
+- Doctor profile image.
+- Name.
+- Specialization.
+- Qualifications.
+- Experience.
+- Biography.
+- Consultation fee.
+- Languages.
+- Ratings and reviews, when verified data is available.
+- Available appointment slots.
+
+CTA: Book Appointment.
+
+## 7.6 Appointment Booking
+
+Booking flow:
+
+Step 1: Select doctor.
+
+Step 2: Select date.
+
+Step 3: Select available time slot.
+
+Step 4: Review appointment information.
+
+Step 5: Confirm booking.
+
+Step 6: Display confirmation.
+
+Appointment statuses:
+- Pending.
+- Confirmed.
+- Completed.
+- Cancelled.
+- Rescheduled.
+
+The UI must show clear status indicators.
+
+Do not assume a slot is reserved until the backend confirms the booking. Prevent repeated submissions while a booking request is processing.
+
+## 7.7 My Appointments
+
+Tabs:
+- Upcoming.
+- Past.
+- Cancelled.
+
+Each appointment card:
+- Doctor details.
+- Date.
+- Time.
+- Appointment status.
+- View details.
+- Reschedule.
+- Cancel.
+
+Require a confirmation dialog before cancellation.
+
+## 7.8 Medical Records
+
+Features:
+- Upload medical report.
+- View uploaded reports.
+- Search records.
+- Filter by report type.
+- Download authorized files.
+- View upload date.
+
+Supported frontend file selection:
+- PDF.
+- JPG.
+- JPEG.
+- PNG.
+
+Include:
+- Upload progress.
+- File validation.
+- Upload success/error feedback.
+- Empty state.
+
+Medical documents must be private and accessible only to authorized users. Do not expose private file URLs in public pages.
+
+## 7.9 Prescriptions
+
+Display:
+- Doctor name.
+- Consultation date.
+- Prescription information.
+- Medication details.
+- Dosage and frequency.
+- Duration.
+- Instructions.
+
+Only show prescription information returned by authorized backend APIs.
+
+## 7.10 AI Healthcare Assistant
+
+A conversational AI interface.
+
+Features:
+- Chat interface.
+- Message history.
+- Suggested prompts.
+- Loading indicator.
+- Error handling.
+- Clear conversation.
+- Copy response.
+
+Suggested prompts:
+- Explain common health terminology.
+- What should I prepare before visiting a doctor?
+- Explain how a medical test works.
+- Help me understand general healthcare information.
+
+AI response UI:
+- Message.
+- Timestamp.
+- Source references where available.
+- Medical disclaimer.
+
+Safety requirements:
+- The assistant must not present itself as a doctor.
+- It must not independently diagnose or prescribe.
+- It must encourage professional medical assessment for personal medical concerns.
+- It must show emergency guidance when appropriate.
+- It must not fabricate citations.
+
+## 7.11 AI Medical Report Summarizer
+
+Interface:
+- Upload PDF.
+- Display selected file.
+- Submit for processing.
+- Show processing status.
+- Display generated summary.
+
+Summary sections:
+- Document overview.
+- Key findings extracted from the report.
+- Medical terminology explanations.
+- Values and units found in the report.
+- Questions to discuss with a doctor.
+- Disclaimer.
+
+The summary must distinguish extracted report information from AI-generated explanations. It must not diagnose the patient or recommend treatment.
+
+## 7.12 Doctor Dashboard
+
+Components:
+- Welcome section.
+- Today's appointments.
+- Upcoming appointments.
+- Total patients.
+- Completed consultations.
+- Appointment requests.
+- Availability status.
+
+## 7.13 Doctor Appointment Management
+
+Features:
+- View appointments.
+- View appointment details.
+- Confirm or reject requests, where supported by backend policy.
+- Mark consultations completed.
+- View authorized patient details.
+
+## 7.14 Doctor Availability
+
+Features:
+- Select available days.
+- Configure working hours.
+- Configure appointment duration.
+- Add breaks.
+- Manage unavailable dates.
+
+Show clear save confirmation.
+
+## 7.15 Consultation Notes and Prescriptions
+
+Consultation notes:
+- Patient information.
+- Appointment details.
+- Notes editor.
+- Save draft.
+- Submit final notes.
+
+Prescription form:
+- Medication name.
+- Dosage.
+- Frequency.
+- Duration.
+- Instructions.
+
+All actions must be protected by backend authorization. AI-generated notes must remain drafts until reviewed and explicitly approved by the doctor.
+
+## 7.16 Admin Dashboard
+
+Analytics cards:
+- Total patients.
+- Total doctors.
+- Verified doctors.
+- Pending verification.
+- Total appointments.
+
+Charts:
+- Appointment trends.
+- User registration trends.
+- Appointment status distribution.
+
+Use real backend data when available; demo data must be clearly marked during development.
+
+## 7.17 Doctor Verification
+
+Admin can:
+- View pending applications.
+- Review submitted credentials.
+- Approve doctor.
+- Reject application with reason.
+- View verification status.
+
+## 7.18 User Management
+
+Features:
+- Patient list.
+- Doctor list.
+- Search.
+- Filter.
+- View details.
+- Activate/deactivate accounts, where authorized.
+
+# 8. Navigation and Route Requirements
+
+Public routes:
+
+- `/`
+- `/about`
+- `/features`
+- `/login`
+- `/register`
+- `/forgot-password`
+
+Patient routes:
+
+- `/patient/dashboard`
+- `/patient/doctors`
+- `/patient/doctors/:id`
+- `/patient/appointments`
+- `/patient/appointments/book/:doctorId`
+- `/patient/appointments/:id`
+- `/patient/records`
+- `/patient/prescriptions`
+- `/patient/ai-assistant`
+- `/patient/report-summary`
+- `/patient/profile`
+- `/patient/settings`
+
+Doctor routes:
+
+- `/doctor/dashboard`
+- `/doctor/appointments`
+- `/doctor/availability`
+- `/doctor/patients`
+- `/doctor/consultations`
+- `/doctor/prescriptions`
+- `/doctor/ai-assistant`
+- `/doctor/profile`
+
+Admin routes:
+
+- `/admin/dashboard`
+- `/admin/users`
+- `/admin/doctors`
+- `/admin/verifications`
+- `/admin/appointments`
+- `/admin/specializations`
+- `/admin/analytics`
+
+Use protected routes and role-based layouts. The backend remains the source of truth for authorization.
+
+# 9. Frontend Architecture
+
+Recommended folder structure:
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   ├── forms/
+│   │   ├── cards/
+│   │   └── ui/
+│   ├── pages/
+│   │   ├── public/
+│   │   ├── patient/
+│   │   ├── doctor/
+│   │   └── admin/
+│   ├── layouts/
+│   ├── routes/
+│   ├── services/
+│   │   ├── api/
+│   │   ├── auth/
+│   │   └── mock/
+│   ├── hooks/
+│   ├── context/
+│   ├── utils/
+│   ├── constants/
+│   ├── schemas/
+│   ├── styles/
+│   ├── App.jsx
+│   └── main.jsx
+├── .env.example
+├── package.json
+└── README.md
+```
+
+# 10. API Integration Strategy
+
+During initial frontend development, use mock services.
+
+Create separate service files for:
+- Authentication.
+- Doctors.
+- Appointments.
+- Patients.
+- Medical records.
+- Prescriptions.
+- AI assistant.
+- Admin.
+
+Mock APIs should return the same response shape expected from the actual backend.
+
+Standard API response:
+
+```json
+{
+  "success": true,
+  "message": "Request successful",
+  "data": {},
+  "timestamp": "2026-12-30T18:30:00Z"
+}
+```
+
+When the backend becomes available:
+- Replace mock implementations with Axios calls.
+- Keep the UI components unchanged where possible.
+- Use environment variables for API base URLs.
+- Handle 401, 403, 404 and 500 responses.
+- Implement loading and error states.
+
+# 11. Security Requirements
+
+- Never hardcode credentials or API keys.
+- Do not store sensitive medical information in browser local storage.
+- Use secure authentication practices and follow backend token-storage decisions.
+- Protect role-specific routes.
+- Validate all user inputs.
+- Restrict file uploads by type and size.
+- Do not expose sensitive patient information in console logs.
+- Ensure logout clears client-side session data.
+- Backend authorization must protect every sensitive operation.
+
+# 12. Non-Functional Requirements
+
+Performance:
+- Lazy-load large route components.
+- Optimize images.
+- Avoid unnecessary re-renders.
+- Use pagination for large datasets.
+
+Accessibility:
+- Semantic HTML.
+- Keyboard navigation.
+- Form labels.
+- Accessible error messages.
+- Appropriate color contrast.
+
+Reliability:
+- Loading states.
+- Empty states.
+- Error states.
+- Retry options.
+- Confirmation dialogs for important actions.
+
+# 13. Development Milestones
+
+**Phase 1 – Foundation**
+- React setup.
+- Tailwind setup.
+- Routing.
+- Design system.
+- Shared components.
+- Public landing page.
+
+**Phase 2 – Authentication**
+- Login.
+- Registration.
+- Forgot password.
+- Protected routes.
+- Role-based navigation.
+
+**Phase 3 – Patient Experience**
+- Patient dashboard.
+- Doctor discovery.
+- Doctor profile.
+- Booking.
+- Appointment management.
+- Records and prescriptions.
+
+**Phase 4 – Doctor Experience**
+- Doctor dashboard.
+- Appointment management.
+- Availability.
+- Consultation notes.
+- Prescription interface.
+
+**Phase 5 – AI Features**
+- Chat interface.
+- Report upload and summary.
+- AI appointment assistant interface.
+
+**Phase 6 – Admin Experience**
+- Dashboard.
+- User management.
+- Doctor verification.
+- Analytics.
+
+**Phase 7 – Integration and Testing**
+- Connect backend APIs.
+- Test workflows.
+- Responsive testing.
+- Security checks.
+- E2E testing.
+- Bug fixes.
+
+# 14. Definition of Done
+
+The frontend is ready for integration when:
+
+- All specified routes exist.
+- All three role-based experiences work.
+- Forms have validation.
+- Navigation works correctly.
+- Mock API flows work.
+- Loading, empty, success and error states are implemented.
+- UI is responsive.
+- Components are reusable.
+- No major console errors remain.
+- AI interfaces display appropriate safety disclaimers.
+- API integration can replace mocks without major component rewrites.
+- Tests cover critical user workflows.
+
+# 15. Expected Deliverables
+
+1. Complete React frontend source code.
+2. Responsive public website.
+3. Patient dashboard.
+4. Doctor dashboard.
+5. Admin dashboard.
+6. Authentication pages.
+7. Appointment booking workflow.
+8. Medical records and prescription interfaces.
+9. AI assistant and report summarizer interfaces.
+10. Mock API services.
+11. Reusable component library.
+12. README and setup instructions.
+13. Frontend testing suite.
